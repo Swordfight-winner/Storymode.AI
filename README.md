@@ -8,7 +8,7 @@ Visit [Storymode](https://swordfight-winner.github.io/Storymode.AI/) on your pho
 
 The first generation downloads the Transformers.js runtime and about 16 MB of model files, including an approximately 12.5 MB int8 model. Keep the page open while it loads. The browser caches the model for later use, but offline availability depends on the browser retaining its cache. No API key or paid credits are required. The smaller model uses less memory but produces shorter, simpler stories.
 
-The app tries WebGPU when available and falls back to WebAssembly on the CPU. Generation may be slow on phones, and the small model can produce less polished stories than a hosted model.
+The app tries WebGPU when available on desktop and falls back to WebAssembly on the CPU. On Android, it uses single-threaded WebAssembly and shorter chapters to reduce memory use. Generation may be slower on phones, and the small model can produce less polished stories than a hosted model.
 
 ## Run from a local checkout
 
