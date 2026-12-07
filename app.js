@@ -105,18 +105,49 @@ function createPrompt(settings, chapterNumber, previousStory, direction) {
 }
 
 async function createTextGenerator() {
-  const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
-  const device = adapter ? "webgpu" : "wasm";
-  const dtype = adapter ? "q4f16" : "q4";
-  return pipeline("text-generation", MODEL_ID, {
-    device,
-    dtype,
+  const options = {
     progress_callback: (progress) => {
       if (progress.status === "progress" && typeof progress.progress === "number") {
         const file = progress.file || "model";
         loadingSubtitle.textContent = `Downloading ${file}: ${Math.round(progress.progress)}%`;
       }
     },
+  };
+  let adapter;
+  try {
+    adapter = await navigator.gpu?.requestAdapter();
+  } catch {
+    adapter = null;
+  }
+
+  if (adapter) {
+    try {
+      return await pipeline("text-generation", MODEL_ID, {
+        ...options,
+        device: "webgpu",
+        dtype: "q4f16",
+      });
+    } catch (error) {
+      loadingSubtitle.textContent = "WebGPU isn't available here. Trying CPU mode...";
+      try {
+        return await pipeline("text-generation", MODEL_ID, {
+          ...options,
+          device: "wasm",
+          dtype: "q4",
+        });
+      } catch (fallbackError) {
+        throw new Error(
+          `Couldn't load the on-device story model in WebGPU or CPU mode. Check your connection and available device memory, then try again. ${fallbackError.message}`,
+          { cause: error },
+        );
+      }
+    }
+  }
+
+  return pipeline("text-generation", MODEL_ID, {
+    ...options,
+    device: "wasm",
+    dtype: "q4",
   });
 }
 
@@ -277,19 +308,3 @@ function getFullStory() {
     .map((chapter, index) => `Chapter ${index + 1}\n\n${chapter.text}`)
     .join("\n\n");
 }
-
-window.addEventListener("pagehide", () => {
-  chapters.length = 0;
-  storySettings = null;
-  selectedContinuation = null;
-  idea.value = "";
-  document.querySelector("#details").value = "";
-  customDirection.value = "";
-  ideaCount.textContent = "0 / 2000";
-  storyText.replaceChildren();
-  continuationOptions.replaceChildren();
-  errorState.textContent = "";
-  saveStoryButton.disabled = true;
-  buttonLabel.textContent = "Begin Chapter 1";
-  showState("empty");
-});
