@@ -6,7 +6,7 @@ Storymode runs a small language model in your browser using your device's CPU or
 
 Visit [Storymode](https://swordfight-winner.github.io/Storymode.AI/) on your phone or computer. The GitHub Pages site only serves the app files; story generation runs in your browser.
 
-The first generation downloads the Transformers.js runtime and about 270–390 MB of quantized model weights from public CDNs, depending on device acceleration. Keep the page open while it loads. The browser caches the model for later use, but offline availability depends on the browser retaining its cache. No API key or paid credits are required.
+The first generation downloads the Transformers.js runtime and about 16 MB of model files, including an approximately 12.5 MB int8 model. Keep the page open while it loads. The browser caches the model for later use, but offline availability depends on the browser retaining its cache. No API key or paid credits are required. The smaller model uses less memory but produces shorter, simpler stories.
 
 The app tries WebGPU when available and falls back to WebAssembly on the CPU. Generation may be slow on phones, and the small model can produce less polished stories than a hosted model.
 
