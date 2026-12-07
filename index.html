@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f1e8">
     <title>Storymode — your next story starts here</title>
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
   </head>
   <body>
     <main class="page">
       <header class="masthead">
-        <a class="wordmark" href="/" aria-label="Storymode home">
+        <a class="wordmark" href="./" aria-label="Storymode home">
           <span class="wordmark-icon" aria-hidden="true">✳</span>
           storymode
         </a>
@@ -73,7 +73,7 @@
             <span id="button-label">Begin Chapter 1</span>
             <span aria-hidden="true">↗</span>
           </button>
-          <p class="privacy-note">Your idea stays yours. Stories are generated just for you.</p>
+          <p class="privacy-note">The model runs on this device. Stories are temporary; choose Save story to keep a copy. First use downloads about 500–800 MB.</p>
         </form>
 
         <section id="story-panel" class="story-panel" aria-live="polite" aria-labelledby="story-heading">
@@ -95,6 +95,7 @@
               <textarea id="custom-direction" class="custom-direction" rows="2" maxlength="1000" placeholder="Or write your own idea for what happens next..."></textarea>
             </section>
             <div class="story-actions">
+              <button id="save-story-button" class="secondary-button" type="button" disabled>Save story</button>
               <button id="copy-button" class="secondary-button" type="button">Copy story</button>
               <button id="next-chapter-button" class="secondary-button" type="button">Continue story ↗</button>
               <button id="new-story-button" class="secondary-button" type="button">New story</button>

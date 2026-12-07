@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
-
 :root {
   color-scheme: light;
   --paper: #f5f1e8;
@@ -9,8 +7,8 @@
   --green-dark: #294735;
   --line: #ded9ce;
   --white: #fffefa;
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
@@ -432,6 +430,11 @@ textarea {
 
 .secondary-button:hover {
   background: var(--paper);
+}
+
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .loading-state {

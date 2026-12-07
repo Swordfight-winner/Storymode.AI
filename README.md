@@ -1,25 +1,21 @@
 # Storymode.AI
 
-A small web app for turning a story idea into original fiction, one chapter at a time, with the OpenAI API. Choose a genre, mood, and chapter length. After each chapter, pick from three suggested directions or write your own before continuing. The most recent 40,000 characters of previous chapters are included as context so the story can follow its characters and events.
+Storymode runs a small language model in your browser using your device's CPU or GPU. Story ideas and generated chapters stay in the page and are not sent to an AI service. Stories are cleared when you close, reload, or start a new story; use **Save story** to download a text file you want to keep.
 
-## Run locally
+## Open the app
 
-Story generation requires an OpenAI API key. Python 3 is required; no third-party Python packages are needed.
+Visit [Storymode](https://swordfight-winner.github.io/Storymode.AI/) on your phone or computer. The GitHub Pages site only serves the app files; story generation runs in your browser.
 
-1. Copy `.env.example` to `.env` and replace the example value with your API key:
+The first generation downloads the Transformers.js runtime and about 500–800 MB of quantized model weights from public CDNs, depending on device acceleration. Keep the page open while it loads. The browser caches the model for later use, but offline availability depends on the browser retaining its cache. No API key or paid credits are required.
 
-   ```dotenv
-   OPENAI_API_KEY=your-actual-api-key
-   ```
+The app tries WebGPU when available and falls back to WebAssembly on the CPU. Generation may be slow on phones, and the small model can produce less polished stories than a hosted model.
 
-   Keep this key private. The `.env` file is excluded from Git and the key is used only by the Python server, never sent to the browser.
+## Run from a local checkout
 
-2. Start the server from the project folder:
+Requires Python 3; no Python packages or API keys are needed.
 
-   ```sh
-   python3 server.py
-   ```
+```sh
+python3 server.py
+```
 
-3. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). If the server was already running when you added the key, stop and restart it.
-
-The default model is `gpt-4o-mini`. To use another supported model, set `OPENAI_MODEL` in `.env` and restart the server.
+Then open [http://127.0.0.1:8000](http://127.0.0.1:8000). An internet connection is needed the first time to download the runtime and model. Your prompts and stories are not uploaded.
