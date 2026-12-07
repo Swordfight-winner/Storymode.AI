@@ -1,6 +1,6 @@
 import { env, pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/+esm";
 
-const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
+const MODEL_ID = "HuggingFaceTB/SmolLM2-360M-Instruct";
 const form = document.querySelector("#story-form");
 const idea = document.querySelector("#idea");
 const ideaCount = document.querySelector("#idea-count");
