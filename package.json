@@ -1,0 +1,23 @@
+{
+  "name": "storymode-ai",
+  "version": "1.0.0",
+  "description": "A private, on-device story-writing mobile app.",
+  "private": true,
+  "author": {
+    "name": "Storymode",
+    "email": "noreply@storymode.ai"
+  },
+  "license": "MIT",
+  "scripts": {
+    "sync:android": "node scripts/sync-mobile.js",
+    "android": "npm run sync:android && npx cap sync android && npx cap open android",
+    "build:apk": "npm run sync:android && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "build:aab": "npm run sync:android && npx cap sync android && cd android && ./gradlew bundleRelease",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^7.4.4"
+  }
+}

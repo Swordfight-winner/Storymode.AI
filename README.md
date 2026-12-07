@@ -19,3 +19,27 @@ python3 server.py
 ```
 
 Then open [http://127.0.0.1:8000](http://127.0.0.1:8000). An internet connection is needed the first time to download the runtime and model. Your prompts and stories are not uploaded.
+
+## Run as an Android app
+
+Requires Node.js 20 or newer, Android Studio with the Android SDK (API 35), and JDK 17 or 21. Android Studio includes a compatible JDK; for command-line builds, set `JAVA_HOME` to it.
+
+Install the project dependencies:
+
+```sh
+npm install
+```
+
+Open the project in Android Studio and run it on an emulator or connected Android device:
+
+```sh
+npm run android
+```
+
+To build an unsigned debug APK from the command line:
+
+```sh
+npm run build:apk
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/`.

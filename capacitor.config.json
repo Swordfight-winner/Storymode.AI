@@ -1,0 +1,9 @@
+{
+  "appId": "ai.storymode.app",
+  "appName": "Storymode",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f5f1e8"
+  }
+}
