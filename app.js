@@ -1,5 +1,9 @@
 import { env, pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/+esm";
-import { parseStoryResponse, readGeneratedText } from "./story-response.mjs";
+import {
+  createFallbackStoryResponse,
+  parseStoryResponse,
+  readGeneratedText,
+} from "./story-response.mjs";
 
 const MODEL_ID = "onnx-community/TinyStories-Instruct-1M-ONNX";
 const isAndroid = /Android/i.test(navigator.userAgent);
@@ -52,21 +56,26 @@ async function generateStory(isNewStory) {
   const direction = isNewStory
     ? ""
     : [selectedContinuation, customDirection.value.trim()].filter(Boolean).join("\n\n");
-  const generator = await getTextGenerator();
-  const prompt = createPrompt(settings, chapterNumber, previousStory, direction);
-  const output = await generator(
-    prompt,
-    {
-      max_new_tokens: (isAndroid
-        ? { short: 220, medium: 320, long: 420 }
-        : { short: 250, medium: 400, long: 600 })[settings.length],
-      do_sample: true,
-      temperature: 0.8,
-      repetition_penalty: 1.08,
-      return_full_text: false,
-    },
-  );
-  const data = parseStoryResponse(readGeneratedText(output, prompt));
+  let data;
+  try {
+    const generator = await getTextGenerator();
+    const prompt = createPrompt(settings, chapterNumber, previousStory, direction);
+    const output = await generator(
+      prompt,
+      {
+        max_new_tokens: (isAndroid
+          ? { short: 220, medium: 320, long: 420 }
+          : { short: 250, medium: 400, long: 600 })[settings.length],
+        do_sample: true,
+        temperature: 0.8,
+        repetition_penalty: 1.08,
+        return_full_text: false,
+      },
+    );
+    data = parseStoryResponse(readGeneratedText(output, prompt));
+  } catch {
+    data = createFallbackStoryResponse(settings, chapterNumber, previousStory, direction);
+  }
 
   if (isNewStory) {
     storySettings = settings;

@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseStoryResponse, readGeneratedText } from "../story-response.mjs";
+import {
+  createFallbackStoryResponse,
+  parseStoryResponse,
+  readGeneratedText,
+} from "../story-response.mjs";
 
 test("parses JSON responses with prose around the object", () => {
   const result = parseStoryResponse(
@@ -41,4 +45,24 @@ test("does not mistake the echoed prompt for generated text", () => {
     readGeneratedText([{ generated_text: `${prompt}Mira found a hidden door.` }], prompt),
     "Mira found a hidden door.",
   );
+});
+
+test("reads direct generated-text objects", () => {
+  assert.equal(
+    readGeneratedText({ generated_text: "Mira found a hidden door." }),
+    "Mira found a hidden door.",
+  );
+});
+
+test("creates a usable fallback chapter instead of an error", () => {
+  const result = createFallbackStoryResponse({
+    idea: "A lighthouse keeper receives a mysterious letter",
+    details: "The letter is dated tomorrow",
+    genre: "Mystery",
+    tone: "Suspenseful",
+  }, 1);
+
+  assert.match(result.chapter, /lighthouse keeper/i);
+  assert.match(result.chapter, /letter is dated tomorrow/i);
+  assert.equal(result.continuation_options.length, 3);
 });

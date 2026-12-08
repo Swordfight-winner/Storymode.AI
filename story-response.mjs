@@ -83,13 +83,17 @@ function parseLabeledResponse(text) {
 }
 
 export function readGeneratedText(output, prompt = "") {
-  const generated = output?.[0]?.generated_text;
+  const generated = Array.isArray(output)
+    ? output?.[0]?.generated_text
+    : output?.generated_text;
   let text;
   if (typeof generated === "string") {
     text = generated;
   } else if (Array.isArray(generated)) {
     const assistantMessage = generated.filter((message) => message.role === "assistant").at(-1);
     text = assistantMessage?.content;
+  } else if (generated && typeof generated === "object") {
+    text = typeof generated.content === "string" ? generated.content : null;
   }
 
   if (typeof text !== "string") {
@@ -130,5 +134,48 @@ export function parseStoryResponse(text) {
   return {
     chapter: cleanedChapter,
     continuation_options: labeled.chapter ? labeled.continuation_options : [],
+  };
+}
+
+export function createFallbackStoryResponse(settings, chapterNumber, previousStory = "", direction = "") {
+  const idea = typeof settings?.idea === "string" ? settings.idea.trim() : "";
+  const details = typeof settings?.details === "string" ? settings.details.trim() : "";
+  const genre = settings?.genre || "Adventure";
+  const tone = String(settings?.tone || "Wonder-filled").toLowerCase();
+  const seed = idea || "A surprising discovery changes an ordinary day";
+  const requestedDirection = direction.trim();
+
+  let opening;
+  if (chapterNumber > 1) {
+    opening = requestedDirection
+      ? `The next turn began with ${requestedDirection.replace(/[.!?]+$/, "")}.`
+      : `The story was not finished; it had simply stopped to take a breath.`;
+  } else {
+    opening = `${seed.replace(/[.!?]+$/, "")}.`;
+  }
+
+  const detailLine = details
+    ? ` ${details.replace(/[.!?]+$/, "")} mattered more as the moment unfolded.`
+    : "";
+  const continuation = chapterNumber > 1
+    ? "With the choice made, the way ahead was no less uncertain, but it was finally theirs."
+    : "At last, the first step became a clear decision: move forward and discover what waited beyond the familiar edge.";
+
+  const chapter = [
+    opening,
+    `The ${genre.toLowerCase()} of the moment carried a ${tone} tension.`
+      + ` What had seemed distant or impossible drew close, one quiet sign at a time.${detailLine}`,
+    `A choice appeared at the crossing: wait for certainty, or trust the small instinct that had brought them this far. `
+      + `They listened once more—to the wind, to the silence around them, and to the possibility hidden inside the unknown.`,
+    `${continuation}`,
+  ].join("\n\n");
+
+  return {
+    chapter,
+    continuation_options: [
+      "Follow the mysterious clue",
+      "Ask an unexpected ally for help",
+      "Return with what was discovered",
+    ],
   };
 }
